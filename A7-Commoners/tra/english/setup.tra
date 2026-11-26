@@ -1,0 +1,9 @@
+// use tra indices 0 to 1999
+
+@1 = ~"Commoner" Kit~
+@10 = ~Remove avatar change of the kit~
+
+// Messages
+@1000 = ~DLC Merger is required before mods can be installed on this game. Check the readme for more information and a link to download DLC Merger.~
+@1001 = ~This component is not available for your game.~
+@1002 = ~This component requires the main component to be installed.~

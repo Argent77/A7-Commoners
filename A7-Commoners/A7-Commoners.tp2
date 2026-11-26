@@ -1,0 +1,45 @@
+BACKUP ~weidu_external/backup/A7-Commoners~
+AUTHOR ~Argent77~
+VERSION ~0.9-wip~
+
+ALWAYS
+  // root folder for mutable data
+  OUTER_TEXT_SPRINT WORK_FOLDER ~weidu_external~
+
+  ACTION_IF ((FILE_EXISTS ~dlc/sod-dlc.zip~) OR (FILE_EXISTS ~sod-dlc.zip~)) THEN BEGIN
+    FAIL @1000  // DLC Merger is required before mods can be installed on this game. Check the readme for more information and a link to download DLC Merger.
+  END
+
+  INCLUDE ~%MOD_FOLDER%/lib/always.tph~
+END
+
+README ~A7-Commoners/doc/readme-%LANGUAGE%.txt~ ~A7-Commoners/doc/readme.txt~
+
+LANGUAGE ~English~
+         ~english~
+         ~A7-Commoners/tra/english/setup.tra~
+         ~A7-Commoners/tra/english/mod.tra~
+LANGUAGE ~Deutsch~
+         ~german~
+         ~A7-Commoners/tra/english/setup.tra~
+         ~A7-Commoners/tra/english/mod.tra~
+         ~A7-Commoners/tra/german/setup.tra~
+         ~A7-Commoners/tra/german/mod.tra~
+
+BEGIN @1  // "Commoner" Kit
+REQUIRE_PREDICATE (GAME_IS ~bgee bg2ee eet iwdee~ && FILE_EXISTS_IN_GAME ~ui.menu~) @1001 // This component is not available for your game.
+DESIGNATED 1
+LABEL ~A7_COMMONERS_KIT~
+
+INCLUDE ~%MOD_FOLDER%/lib/fighter.tph~
+INCLUDE ~%MOD_FOLDER%/lib/cleric.tph~
+INCLUDE ~%MOD_FOLDER%/lib/thief.tph~
+INCLUDE ~%MOD_FOLDER%/lib/mage.tph~
+
+
+BEGIN @10 // Remove avatar change of the kit
+REQUIRE_COMPONENT ~A7-Commoners.tp2~ 1  @1002 // This component requires the main component to be installed.
+DESIGNATED 10
+LABEL ~A7_COMMONERS_REMOVE_AVATAR~
+
+INCLUDE ~%MOD_FOLDER%/lib/remove_avatar_change.tph~

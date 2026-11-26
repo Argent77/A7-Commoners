@@ -1,0 +1,7 @@
+// Removes the avatar change to "Peasant" from the kit
+
+ACTION_FOR_EACH resref IN ~a7@clcmf~ ~a7@clcmc~ ~a7@clcmt~ ~a7@clcmm~ BEGIN
+  COPY_EXISTING ~%resref%.2da~ ~override~
+    REPLACE_TEXTUALLY EXACT_MATCH ~AP_A7@ACM0~ ~****      ~
+  BUT_ONLY IF_EXISTS
+END

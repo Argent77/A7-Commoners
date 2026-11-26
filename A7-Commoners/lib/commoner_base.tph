@@ -1,0 +1,413 @@
+// handles installation of custom "Commoner" creature animation
+INCLUDE ~%MOD_FOLDER%/lib/find_free_anim_slot.tph~
+
+/**
+ * Adds ustom HLAs to the table.
+ *
+ * STR_VAR base_table   Resref of the source HLA table (game resource).
+ * STR_VAR table_name   Resref of the kit-specific HLA table.
+ */
+DEFINE_ACTION_FUNCTION install_hla
+STR_VAR
+  base_table = ~~
+  table_name = ~~
+BEGIN
+  ACTION_IF (NOT ~%base_table%~ STR_EQ ~~) BEGIN
+    ACTION_IF (~%table_name%~ STR_EQ ~~) BEGIN
+      OUTER_SPRINT table_name ~%base_table%~
+    END
+
+    OUTER_SET added = 0
+    COPY_EXISTING ~%base_table%.2da~ ~override/%table_name%.2da~
+      COUNT_2DA_COLS num_cols
+      READ_2DA_ENTRIES_NOW ~lu_table~ 1
+      FOR (row = 3; row < lu_table; ++row) BEGIN
+        READ_2DA_ENTRY_FORMER ~lu_table~ row 1 abil
+        PATCH_IF (~%abil%~ STR_EQ ~*~) BEGIN
+          SET_2DA_ENTRY_LATER ~lufi0_table_out~ row 1 ~GA_A7@ACMA~
+          SET_2DA_ENTRY_LATER ~lufi0_table_out~ row 4 ~1~
+          SET_2DA_ENTRY_LATER ~lufi0_table_out~ row 5 ~99~
+          SET_2DA_ENTRY_LATER ~lufi0_table_out~ row 6 ~20~
+          SET_2DA_ENTRIES_NOW ~lufi0_table_out~ 1
+          PRETTY_PRINT_2DA
+          SET added = row
+          SET row = lu_table
+        END
+      END
+
+    // HLA table full? Add new row.
+    ACTION_IF (NOT added) BEGIN
+      OUTER_SET id = lu_table - 2
+      APPEND ~%table_name%.2da~ ~%id%  GA_A7@ACMA  *  *  1  99  20  *  *  *~
+      COPY_EXISTING ~%table_name%.2da~ ~override~ PRETTY_PRINT_2DA BUT_ONLY
+    END
+  END
+END
+
+/**
+ * Adds a new definition with the specified parameters to STATDESC.2DA and returns the stat index.
+ *
+ * INT_VAR strref   Strref of the portrait icon description label. (Default: -1)
+ * INT_VAR prettify Whether to invoke PRETTY_PRINT_2DA after the definition was added. (Default: 1)
+ * STR_VAR resref   Custom BAM resref to use for the statdesc entry.
+ * RET index        Returns the index of the added statdesc entry. Returns -1 if the definition could not be added.
+ */
+DEFINE_ACTION_FUNCTION add_statdesc_entry
+INT_VAR
+  strref = "-1"
+  prettify = 1
+STR_VAR
+  resref = ~~
+RET
+  index
+BEGIN
+  OUTER_SET index = "-1"
+  ACTION_IF (NOT ~%resref%~ STR_EQ ~~) BEGIN
+<<<<<<<< .../inlined/A7-Commoners/add_statdesc_entry/statdesc-append.2da
+%index%         %strref%      %resref%
+>>>>>>>>
+    COPY_EXISTING ~statdesc.2da~ ~override~
+      // finding first free index
+      READ_2DA_ENTRIES_NOW statdesc_table 1
+      SET cur_idx = index
+      FOR (row = 3; row < statdesc_table; ++row) BEGIN
+        READ_2DA_ENTRY_FORMER statdesc_table row 0 value
+        PATCH_IF (IS_AN_INT ~value~ && value > cur_idx) BEGIN
+          SET cur_idx = value
+        END
+      END
+
+      // appending statdesc table
+      PATCH_IF (cur_idx >= 0) BEGIN
+        SET index = cur_idx + 1
+        TO_UPPER ~resref~
+        APPEND_FILE_EVALUATE TEXT ~.../inlined/A7-Commoners/add_statdesc_entry/statdesc-append.2da~
+        PATCH_IF (prettify) BEGIN
+          PRETTY_PRINT_2DA
+        END
+      END
+    BUT_ONLY IF_EXISTS
+  END
+END
+
+
+// Avatar change
+OUTER_SET slot_male = IDS_OF_SYMBOL(~animate~ ~A7_COMMONER_MAN~)
+OUTER_SET slot_female = IDS_OF_SYMBOL(~animate~ ~A7_COMMONER_WOMAN~)
+
+ACTION_IF (slot_male < 0 && slot_female < 0) BEGIN
+  // male version
+  LAF FIND_FREE_ANIM_SLOT INT_VAR slot_min = 0x7f00 STR_VAR type = ~monster~ RET slot_male = slot END
+  ACTION_IF (slot_male >= 7000) BEGIN
+    OUTER_PATCH ~~ BEGIN SPRINTF slot_hex ~%x~ (slot_male) END
+    APPEND ~animate.ids~ ~%slot_hex% A7_COMMONER_MAN~
+    OUTER_PATCH_SAVE slot_hex ~%slot_hex%~ BEGIN DELETE_BYTES 0 2 END
+    COPY ~%MOD_FOLDER%/ini/monster-commoner_man.ini~ ~override/%slot_hex%.ini~
+    ACTION_FOR_EACH suffix IN ~g1~ ~g2~ ~inv~ BEGIN
+      OUTER_SPRINT bam_file ~a7@cm%suffix%.bam~
+      ACTION_IF (NOT FILE_EXISTS_IN_GAME ~%bam_file%~) BEGIN
+        COPY ~%MOD_FOLDER%/bam/%bam_file%~ ~override~
+        ACTION_IF (~%suffix%~ STR_EQ ~inv~) BEGIN
+          ACTION_FOR_EACH prefix IN ~nbegh~ ~nfamh~ ~nnomh~ BEGIN
+            ACTION_IF (NOT FILE_EXISTS_IN_GAME ~%prefix%inv.bam~) BEGIN
+              COPY ~%MOD_FOLDER%/bam/%bam_file%~ ~override/%prefix%inv.bam~
+            END
+          END
+        END
+      END
+    END
+  END
+
+  // female version
+  LAF FIND_FREE_ANIM_SLOT INT_VAR slot_min = 0x7f00 STR_VAR type = ~monster~ RET slot_female = slot END
+  ACTION_IF (slot_female >= 7000) BEGIN
+    OUTER_PATCH ~~ BEGIN SPRINTF slot_hex ~%x~ (slot_female) END
+    APPEND ~animate.ids~ ~%slot_hex% A7_COMMONER_WOMAN~
+    OUTER_PATCH_SAVE slot_hex ~%slot_hex%~ BEGIN DELETE_BYTES 0 2 END
+    COPY ~%MOD_FOLDER%/ini/monster-commoner_woman.ini~ ~override/%slot_hex%.ini~
+    ACTION_FOR_EACH suffix IN ~g1~ ~g2~ ~inv~ BEGIN
+      OUTER_SPRINT bam_file ~a7@cw%suffix%.bam~
+      ACTION_IF (NOT FILE_EXISTS_IN_GAME ~%bam_file%~) BEGIN
+        COPY ~%MOD_FOLDER%/bam/%bam_file%~ ~override~
+        ACTION_IF (~%suffix%~ STR_EQ ~inv~) BEGIN
+          ACTION_FOR_EACH prefix IN ~nproh~ ~nfawh~ ~nnowh~ BEGIN
+            ACTION_IF (NOT FILE_EXISTS_IN_GAME ~%prefix%inv.bam~) BEGIN
+              COPY ~%MOD_FOLDER%/bam/%bam_file%~ ~override/%prefix%inv.bam~
+            END
+          END
+        END
+      END
+    END
+  END
+
+  CLEAR_IDS_MAP
+
+  // adjusting avatar change
+  COPY ~%MOD_FOLDER%/spl/a7@acm0.spl~ ~override~
+    PATCH_IF (slot_male < 0 || slot_female < 0) BEGIN
+      LPF DELETE_EFFECT INT_VAR match_opcode = 177 silent = 1 END
+    END
+
+  ACTION_IF (slot_male > 0 && slot_female > 0) BEGIN
+    COPY ~%MOD_FOLDER%/eff/a7@acm0f.eff~ ~override~
+      WRITE_LONG 0x1c slot_female
+    COPY ~%MOD_FOLDER%/eff/a7@acm0m.eff~ ~override~
+      WRITE_LONG 0x1c slot_male
+  END
+END
+
+
+// Abilities
+ACTION_IF (NOT FILE_EXISTS_IN_GAME ~a7@acm1.spl~) BEGIN
+  // Luck bonus
+  COPY ~%MOD_FOLDER%/spl/a7@acm1.spl~ ~override~
+END
+
+ACTION_IF (NOT FILE_EXISTS_IN_GAME ~a7@acm2.spl~) BEGIN
+  // Gossip
+  COPY ~%MOD_FOLDER%/spl/a7@acm2.spl~ ~override~
+    SAY NAME1 @2020 // Gossip
+    SAY UNIDENTIFIED_DESC @2021
+
+  COPY ~%MOD_FOLDER%/bam/a7@acm2b.bam~ ~override~
+END
+
+ACTION_IF (NOT FILE_EXISTS_IN_GAME ~a7@acm3.spl~) BEGIN
+  // Flee
+  COPY ~%MOD_FOLDER%/spl/a7@acm3.spl~ ~override~
+    SAY NAME1 @2030 // Flee
+    SAY UNIDENTIFIED_DESC @2031
+    PATCH_IF (is_iwd) BEGIN
+      LPF ALTER_EFFECT
+        INT_VAR
+          match_opcode = 142  // Display portrait icon
+          parameter2 = 193
+          silent = 1
+      END
+    END
+
+  COPY ~%MOD_FOLDER%/bam/a7@acm3b.bam~ ~override~
+END
+
+ACTION_IF (NOT FILE_EXISTS_IN_GAME ~a7@acm4.spl~) BEGIN
+  // Disguise
+  LAF add_statdesc_entry
+    INT_VAR strref = RESOLVE_STR_REF(@2045) // Disguised
+    STR_VAR resref = ~A7@ACM4D~
+    RET stat_idx = index
+  END
+
+  COPY ~%MOD_FOLDER%/spl/a7@acm4.spl~ ~override~
+    SAY NAME1 @2040 // Disguise
+    SAY UNIDENTIFIED_DESC @2041
+  COPY ~%MOD_FOLDER%/spl/a7@acm41.spl~ ~override~
+    SAY NAME1 @2042 // Lower Class
+  COPY ~%MOD_FOLDER%/spl/a7@acm42.spl~ ~override~
+    SAY NAME1 @2043 // Middle Class
+  COPY ~%MOD_FOLDER%/spl/a7@acm43.spl~ ~override~
+    SAY NAME1 @2044 // Upper Class
+
+  COPY ~%MOD_FOLDER%/2da/a7@acm4.2da~  ~override~
+       ~%MOD_FOLDER%/bam/a7@acm4b.bam~ ~override~
+       ~%MOD_FOLDER%/bam/a7@acm4d.bam~ ~override~
+       ~%MOD_FOLDER%/bam/a7@cm41b.bam~ ~override~
+       ~%MOD_FOLDER%/bam/a7@cm42b.bam~ ~override~
+       ~%MOD_FOLDER%/bam/a7@cm43b.bam~ ~override~
+
+  COPY ~%MOD_FOLDER%/spl/a7@acm4a.spl~ ~override~
+       ~%MOD_FOLDER%/spl/a7@acm4b.spl~ ~override~
+       ~%MOD_FOLDER%/spl/a7@acm4c.spl~ ~override~
+       ~%MOD_FOLDER%/spl/a7@acm4d.spl~ ~override~
+       ~%MOD_FOLDER%/spl/a7@acm4e.spl~ ~override~
+       ~%MOD_FOLDER%/spl/a7@acm4f.spl~ ~override~
+    LPF ALTER_EFFECT
+      INT_VAR
+        match_opcode = 142  // Display portrait icon
+        parameter2 = stat_idx
+        silent = 1
+    END
+END
+
+ACTION_IF (NOT FILE_EXISTS_IN_GAME ~a7@acm5.spl~) BEGIN
+  // Call for Help
+  COPY ~%MOD_FOLDER%/spl/a7@acm5.spl~ ~override~
+    SAY NAME1 @2050 // Call for Help
+    SAY UNIDENTIFIED_DESC @2051
+
+    // customizing spell effects
+    PATCH_IF (is_eet) BEGIN
+      DEFINE_ASSOCIATIVE_ARRAY fx_map BEGIN
+        // id => chapter number (-1 = remove effect)
+        1 => 8    // BG1
+        2 => 13   // SoD
+        3 => 20   // SoA
+        4 => 21   // ToB: Saradush
+        5 => 0    // ToB: Amkethran
+        6 => "-1" // IWD (first half)
+        7 => "-1" // IWD (second half)
+      END
+    END ELSE PATCH_IF (is_bg2) BEGIN
+      DEFINE_ASSOCIATIVE_ARRAY fx_map BEGIN
+        1 => "-1" // BG1
+        2 => "-1" // SoD
+        3 => 8    // SoA
+        4 => 9    // ToB: Saradush
+        5 => 0    // ToB: Amkethran
+        6 => "-1" // IWD (first half)
+        7 => "-1" // IWD (second half)
+      END
+    END ELSE PATCH_IF (is_bg1) BEGIN
+      DEFINE_ASSOCIATIVE_ARRAY fx_map BEGIN
+        1 => 8    // BG1
+        2 => 13   // SoD
+        3 => "-1" // SoA
+        4 => "-1" // ToB: Saradush
+        5 => "-1" // ToB: Amkethran
+        6 => "-1" // IWD (first half)
+        7 => "-1" // IWD (second half)
+      END
+      PATCH_IF (NOT has_sod) BEGIN
+        SET $fx_map(~2~) = "-1"
+      END
+    END ELSE PATCH_IF (GAME_IS ~iwdee~) BEGIN
+      DEFINE_ASSOCIATIVE_ARRAY fx_map BEGIN
+        1 => "-1" // BG1
+        2 => "-1" // SoD
+        3 => "-1" // SoA
+        4 => "-1" // ToB: Saradush
+        5 => "-1" // ToB: Amkethran
+        6 => 4    // IWD (first half)
+        7 => 0    // IWD (second half)
+      END
+    END
+    PHP_EACH fx_map AS src => dst BEGIN
+      PATCH_IF (dst < 0) BEGIN SPRINT func_name ~DELETE_EFFECT~ END ELSE BEGIN SPRINT func_name ~ALTER_EFFECT~ END
+      PATCH_FOR_EACH opcode IN 318 326 BEGIN
+        LPF ~%func_name%~
+          INT_VAR
+            match_opcode = opcode
+            match_parameter1 = src
+            parameter1 = dst
+            silent = 1
+        END
+      END
+    END
+
+  COPY ~%MOD_FOLDER%/bam/a7@acm5b.bam~ ~override~
+
+  ACTION_DEFINE_ASSOCIATIVE_ARRAY cre_names BEGIN
+    // cre resref => tra ref
+    ~a7@ffmer~ => 2205
+    ~a7@ffenf~ => 2204
+    ~a7@ff2me~ => 2205
+    ~a7@ff2en~ => 2204
+    ~a7@amnle~ => 2203
+    ~a7@amnce~ => 2202
+    ~a7@sarso~ => 2207
+    ~a7@sarca~ => 2206
+    ~a7@amkme~ => 2201
+    ~a7@amkca~ => 2200
+    ~a7@id1a~  => 2208
+    ~a7@id1b~  => 2208
+    ~a7@id2a~  => 2209
+    ~a7@id2b~  => 2209
+    ~a7@id2c~  => 2209
+  END
+
+  ACTION_IF (is_iwd) BEGIN
+    COPY ~%MOD_FOLDER%/2da/a7@cfh06.2da~ ~override~
+         ~%MOD_FOLDER%/2da/a7@cfh07.2da~ ~override~
+         ~%MOD_FOLDER%/spl/a7@acm5f.spl~ ~override~
+         ~%MOD_FOLDER%/spl/a7@acm5g.spl~ ~override~
+
+    COPY ~%MOD_FOLDER%/cre/a7@id1a.cre~  ~override~
+         ~%MOD_FOLDER%/cre/a7@id1b.cre~  ~override~
+         ~%MOD_FOLDER%/cre/a7@id2a.cre~  ~override~
+         ~%MOD_FOLDER%/cre/a7@id2b.cre~  ~override~
+         ~%MOD_FOLDER%/cre/a7@id2c.cre~  ~override~
+      PATCH_IF (VARIABLE_IS_SET $cre_names(~%SOURCE_RES%~)) BEGIN
+        SET tra_ref = $cre_names(~%SOURCE_RES%~)
+        SET strref = RESOLVE_STR_REF((AT "tra_ref"))
+        WRITE_LONG NAME1 strref
+        WRITE_LONG NAME2 strref
+      END
+  END ELSE BEGIN
+    COPY ~%MOD_FOLDER%/2da/a7@cfh01.2da~ ~override~
+         ~%MOD_FOLDER%/2da/a7@cfh02.2da~ ~override~
+         ~%MOD_FOLDER%/itm/a7@uniff.itm~ ~override~
+         ~%MOD_FOLDER%/spl/a7@acm5a.spl~ ~override~
+         ~%MOD_FOLDER%/spl/a7@acm5b.spl~ ~override~
+         ~%MOD_FOLDER%/spl/a7@acm5c.spl~ ~override~
+         ~%MOD_FOLDER%/spl/a7@acm5d.spl~ ~override~
+         ~%MOD_FOLDER%/spl/a7@acm5e.spl~ ~override~
+
+    ACTION_IF (is_bg2 || is_eet) BEGIN
+      COPY ~%MOD_FOLDER%/2da/a7@cfh03.2da~ ~override~
+           ~%MOD_FOLDER%/2da/a7@cfh04.2da~ ~override~
+           ~%MOD_FOLDER%/2da/a7@cfh05.2da~ ~override~
+
+      COPY ~%MOD_FOLDER%/cre/a7@amnle.cre~ ~override~
+           ~%MOD_FOLDER%/cre/a7@amnce.cre~ ~override~
+           ~%MOD_FOLDER%/cre/a7@sarso.cre~ ~override~
+           ~%MOD_FOLDER%/cre/a7@sarca.cre~ ~override~
+           ~%MOD_FOLDER%/cre/a7@amkme.cre~ ~override~
+           ~%MOD_FOLDER%/cre/a7@amkca.cre~ ~override~
+        PATCH_IF (VARIABLE_IS_SET $cre_names(~%SOURCE_RES%~)) BEGIN
+          SET tra_ref = $cre_names(~%SOURCE_RES%~)
+          SET strref = RESOLVE_STR_REF((AT "tra_ref"))
+          WRITE_LONG NAME1 strref
+          WRITE_LONG NAME2 strref
+        END
+    END
+    COPY ~%MOD_FOLDER%/cre/a7@ffmer.cre~ ~override~
+         ~%MOD_FOLDER%/cre/a7@ffenf.cre~ ~override~
+         ~%MOD_FOLDER%/cre/a7@ff2me.cre~ ~override~
+         ~%MOD_FOLDER%/cre/a7@ff2en.cre~ ~override~
+      PATCH_IF (VARIABLE_IS_SET $cre_names(~%SOURCE_RES%~)) BEGIN
+        SET tra_ref = $cre_names(~%SOURCE_RES%~)
+        SET strref = RESOLVE_STR_REF((AT "tra_ref"))
+        WRITE_LONG NAME1 strref
+        WRITE_LONG NAME2 strref
+      END
+      PATCH_IF (is_bg2) BEGIN
+        SAY 0x0a4 @2100 // I serve the Flaming Fist!
+        SAY 0x0c8 @2100 // I serve the Flaming Fist!
+        SAY 0x0ec @2104 // [damage]
+        SAY 0x0f0 @2105 // [dying]
+        SAY 0x10c @2101 // I AM the law!
+        SAY 0x110 @2102 // Every crime must be punished!
+        SAY 0x130 @2103 // You there! Give me fifty pushups!
+      END
+
+    ACTION_FOR_EACH resref IN ~flamn01~ ~flamn02~ ~flamn03~ ~flamn04~ ~flamn05~ ~flamn06~ BEGIN
+      ACTION_IF (FILE_EXISTS ~%MOD_FOLDER%/tra/%LANGUAGE%/sounds/%resref%.wav~) BEGIN
+        COPY ~%MOD_FOLDER%/tra/%LANGUAGE%/sounds/%resref%.wav~ ~override~
+      END ELSE BEGIN
+        COPY ~%MOD_FOLDER%/tra/english/sounds/%resref%.wav~ ~override~ IF_EXISTS
+      END
+    END
+  END
+END
+
+ACTION_IF (NOT FILE_EXISTS_IN_GAME ~a7@acma.spl~) BEGIN
+  // HLA: Feign Death
+  LAF add_statdesc_entry
+    INT_VAR strref = RESOLVE_STR_REF(@2060)  // Feign Death
+    STR_VAR resref = ~A7@ACMAD~
+    RET stat_idx = index
+  END
+
+  COPY ~%MOD_FOLDER%/bam/a7@acmab.bam~ ~override~
+       ~%MOD_FOLDER%/bam/a7@acmad.bam~ ~override~
+       ~%MOD_FOLDER%/spl/a7@acmaa.spl~ ~override~
+
+  COPY ~%MOD_FOLDER%/spl/a7@acma.spl~ ~override~
+    SAY NAME1 @2060 // Feign Death
+    SAY UNIDENTIFIED_DESC @2061
+    LPF ALTER_EFFECT
+      INT_VAR
+        match_opcode = 142  // Display portrait icon
+        parameter2 = stat_idx
+        silent = 1
+    END
+END

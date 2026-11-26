@@ -1,0 +1,52 @@
+// Thief -> Commoner kit
+INCLUDE ~%MOD_FOLDER%/lib/a7#add_kit_ex.tpa~
+
+ACTION_IF (GAME_IS ~bg2ee eet~) BEGIN
+  OUTER_TEXT_SPRINT stweap ~LEAT14 * * BAG28 RING06 RING05 * BOOT02 AMUL19 BRAC16 BELT06 BULL03,40 * * POTN52,5 POTN04,2 POTN14,5 SLNG05 DAGG12 STAF08~
+END ELSE ACTION_IF (GAME_IS ~iwdee~) BEGIN
+  OUTER_TEXT_SPRINT stweap ~USLTR3A * * * SHADOWS URING5B * SHBOOTS BWTALIS KAYGLOV * BULL02,40 BULL01,40 BULL03,20 POTN36,5 POTN08,5 ADISEASE,5 SLNG02 FIREKIS STAF08~
+END ELSE BEGIN
+  OUTER_TEXT_SPRINT stweap ~* * * * * * * * * * * * * * * * * * * *~
+END
+
+LAF ADD_KIT_EX
+INT_VAR
+  kit_class = IDS_OF_SYMBOL(~class~ ~THIEF~)
+  mixed     = RESOLVE_STR_REF(@2000)  // Commoner
+  lower     = RESOLVE_STR_REF(@2001)  // commoner
+  help      = RESOLVE_STR_REF(@2012)  // COMMONER: ... (thief version)
+STR_VAR
+  kit_name  = ~A7_COMMONER_T~
+  unusable  = ~0x00004000~
+  clasweap  = ~1 1 1 1 1 0 0 0~
+  weapprof  = ~0 1 0 0 1 0 0 1 0 0 0 0 0 0 0 1 0 1 0 0 0 0 1 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0~
+  abclasrq  = ~0 9 0 0 0 0~
+  abclsmod  = ~-3 -1 -3 -3 -3 -3~
+  dualclas  = ~0 0 0 0 0 0~
+  clab_path = EVAL ~%MOD_FOLDER%/2da/a7@clcmt.2da~
+  kittable  = ~K_T_H~
+  luabbr    = ~a7@cmt~
+  stweap
+  bdstweap  = ~LEAT05 * * * * * * * * BRAC09 BELT02 BULL02,40 * * POTN08,5 POTN17,3 POTN36,1 * DART02,40 DAGG02~
+  clsrcreq  = ~1 0 0 0 0 0 0~
+  clswpbon  = ~0 0 3~
+  hpclass   = ~a7@hpcmt~
+  numwslot  = ~2~
+  clascolr  = ~24 99 169 2 96~
+  thiefskl  = ~0 25~
+RET
+  kit_id
+END
+
+// hp class for cleric kit
+COPY ~%MOD_FOLDER%/2da/a7@hpcmt.2da~ ~override~
+
+// common features for all kits
+INCLUDE ~%MOD_FOLDER%/lib/commoner_base.tph~
+
+// installing custom HLA table
+LAF install_hla
+  STR_VAR
+    base_table = ~luth0~
+    table_name = ~lua7@cmt~
+END

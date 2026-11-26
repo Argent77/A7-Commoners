@@ -1,0 +1,50 @@
+// Mage -> Commoner kit
+INCLUDE ~%MOD_FOLDER%/lib/a7#add_kit_ex.tpa~
+
+ACTION_IF (GAME_IS ~bg2ee eet~) BEGIN
+  OUTER_TEXT_SPRINT stweap ~* * * BAG29 RING06 RING40 * BOOT01 AMUL21 BRAC15 BELT10 BULL03,40 * * POTN52,5 POTN04,2 POTN14,5 SLNG05 DAGG05,20 STAF20~
+END ELSE ACTION_IF (GAME_IS ~iwdee~) BEGIN
+  OUTER_TEXT_SPRINT stweap ~WATCHER * * * RING08 * CLCK02 BOOT03 BWTALIS BRAC03 * BULL03,20 BULL02,40 * EXTHEAL,2 POTN08,5 * FIREKIS SLNG02 ERON~
+END ELSE BEGIN
+  OUTER_TEXT_SPRINT stweap ~* * * * * * * * * * * * * * * * * * * *~
+END
+
+LAF ADD_KIT_EX
+INT_VAR
+  kit_class = IDS_OF_SYMBOL(~class~ ~MAGE~)
+  mixed     = RESOLVE_STR_REF(@2000)  // Commoner
+  lower     = RESOLVE_STR_REF(@2001)  // commoner
+  help      = RESOLVE_STR_REF(@2013)  // COMMONER: ... (mage version)
+STR_VAR
+  kit_name  = ~A7_COMMONER_M~
+  unusable  = ~0x00004000~
+  clasweap  = ~1 0 1 1 0 0 0 0~
+  abclasrq  = ~0 0 0 9 0 0~
+  abclsmod  = ~-3 -3 -3 -1 -3 -3~
+  dualclas  = ~0 0 0 0 0 0~
+  clab_path = EVAL ~%MOD_FOLDER%/2da/a7@clcmm.2da~
+  kittable  = ~K_M_H~
+  luabbr    = ~a7@cmm~
+  stweap
+  bdstweap  = ~CLCK12 * * * RING06 * * * * BRAC02 BELT04 BULL02,40 * * POTN08,5 POTN17,3 POTN24,1 * SLNG02 STAF02~
+  clsrcreq  = ~1 0 0 0 0 0 0~
+  clswpbon  = ~0 0 5~
+  hpclass   = ~a7@hpcmm~
+  numwslot  = ~2~
+  clascolr  = ~57 58 122 1 43~
+RET
+  kit_id
+END
+
+// hp class for cleric kit
+COPY ~%MOD_FOLDER%/2da/a7@hpcmm.2da~ ~override~
+
+// common features for all kits
+INCLUDE ~%MOD_FOLDER%/lib/commoner_base.tph~
+
+// installing custom HLA table
+LAF install_hla
+  STR_VAR
+    base_table = ~luma0~
+    table_name = ~lua7@cmm~
+END

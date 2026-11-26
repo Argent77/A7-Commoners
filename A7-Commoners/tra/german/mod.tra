@@ -1,0 +1,202 @@
+// use tra indices 2000 or higher
+
+@2000 = ~Bürger~
+@2001 = ~bürger~
+
+// commoner fighter
+@2010 = ~BÜRGER: Hierbei handelt es sich um gewöhnliche Stadtbewohner, die meist als Alltagsfiguren auftreten – Gastwirte, Schmiede, Pilger, Stadtausrufer und viele andere – und im Kampf leicht zu besiegen sind. Manchmal hegen sie den Wunsch, Abenteurer zu werden. Da sie jedoch weder über nennenswerte Erfahrung noch über die Fähigkeiten verfügen, um außerhalb der Sicherheit der Stadtmauern zu überleben, haben sie gelernt, Hindernisse, die sich ihnen in den Weg stellen, zu umgehen oder sich mit Tricks an ihnen vorbeizuschleichen.
+
+VORTEILE:
+
+– kann die Fähigkeit „Tratschen“ einsetzen (1x täglich ab der 1. Stufe)
+
+TRATSCHEN: Der Anwender erhält für eine Phase einen Bonus von +5 pro Stufe auf Sagenkunde.
+
+– erhält einen Bonus von +1 auf Glück. Der Bonus erhöht sich alle sechs Stufen um 1, bis zu einem Maximum von +4 auf Stufe 20
+– kann die Fähigkeit „Fliehen“ einsetzen (1x täglich auf der 3. Stufe, +1x täglich für je weitere 6 Stufen)
+
+FLIEHEN: Wenn diese Fähigkeit aktiviert wird, dann verdoppelt sich die Bewegungsrate, und der Anwender erhält einen Bonus von -4 auf die Rüstungsklasse gegen Geschosse und einen Bonus von -2 auf alle Rettungswürfe. Solange die Fähigkeit aktiv ist, kann der Anwender weder angreifen, zaubern, noch Gegenstände aus dem Schnellzugriff verwenden.
+
+– kann die Fähigkeit „Verkleiden“ einsetzen (1x täglich auf der 5. Stufe, +1x täglich für je weitere 5 Stufen)
+
+VERKLEIDEN: Wenn diese Fähigkeit aktiviert wird, dann zieht sich der Anwender eine Phase lang ein ausgewähltes Kostüm an, das verschiedene Boni und Malusse mit sich bringt. Die folgenden Kostüme sind verfügbar:
+Unterschicht:
+  Bettler (männlich): Gewährt einen Bonus von +2 auf Stärke und Geschicklichkeit, sowie einen Malus von -1 auf Intelligenz und Charisma.
+  Hure (weiblich): Gewährt einen Bonus von +1 auf Stärke, Geschicklichkeit, Konstitution und Charisma, sowie einen Malus von -1 auf Intelligenz und Weisheit.
+Mittelschicht: Gewährt einen Bonus von +2 auf Konstitution, einen Bonus von +1 auf Stärke und Intelligenz, sowie einen Malus von -1 auf Geschicklichkeit und Weisheit.
+Oberschicht: Gewährt einen Bonus von +2 auf Charisma, einen Bonus von +1 auf Intelligenz und Weisheit, sowie einen Malus von -1 auf Stärke und Konstitution.
+
+– kann die Fähigkeit „Hilferuf“ einsetzen (1x täglich ab der 7. Stufe)
+
+HILFERUF: Mit dieser Fähigkeit kann der Anwender ein bis drei Wachen oder andere Vertreter des Gesetzes für drei Phasen herbeirufen.
+
+NACHTEILE:
+
+– muss ein Mensch sein
+– keine Klassenkombinationen möglich
+– kann nur zwei Fertigkeitspunkte auf Keulen, Dolche, Speere, Kampfstäbe, Wurfpfeile und Schleudern anwenden. Kann nur einen Fertigkeitspunkt auf alle anderen Waffentypen anwenden, die ein Kämpfer nutzen kann.
+– kann nur einen Fertigkeitspunkt auf Kampfstile anwenden
+– erhält 4 Trefferpunkte pro Stufe bis Stufe 9, danach jeweils 2 Trefferpunkte pro Stufe
+– kann keine schwerere Rüstung als einen Schienenpanzer tragen
+– erleidet einen Malus von -1 auf Stärke und einen Malus von -3 auf alle anderen Hauptattribute~
+
+// commoner cleric
+@2011 = ~BÜRGER: Hierbei handelt es sich um gewöhnliche Stadtbewohner, die meist als Alltagsfiguren auftreten – Gastwirte, Schmiede, Pilger, Stadtausrufer und viele andere – und im Kampf leicht zu besiegen sind. Manchmal hegen sie den Wunsch, Abenteurer zu werden. Da sie jedoch weder über nennenswerte Erfahrung noch über die Fähigkeiten verfügen, um außerhalb der Sicherheit der Stadtmauern zu überleben, haben sie gelernt, Hindernisse, die sich ihnen in den Weg stellen, zu umgehen oder sich mit Tricks an ihnen vorbeizuschleichen.
+
+VORTEILE:
+
+– kann die Fähigkeit „Tratschen“ einsetzen (1x täglich ab der 1. Stufe)
+
+TRATSCHEN: Der Anwender erhält für eine Phase einen Bonus von +5 pro Stufe auf Sagenkunde.
+
+– erhält einen Bonus von +1 auf Glück. Der Bonus erhöht sich alle sechs Stufen um 1, bis zu einem Maximum von +4 auf Stufe 20
+– kann die Fähigkeit „Fliehen“ einsetzen (1x täglich auf der 3. Stufe, +1x täglich für je weitere 6 Stufen)
+
+FLIEHEN: Wenn diese Fähigkeit aktiviert wird, dann verdoppelt sich die Bewegungsrate, und der Anwender erhält einen Bonus von -4 auf die Rüstungsklasse gegen Geschosse und einen Bonus von -2 auf alle Rettungswürfe. Solange die Fähigkeit aktiv ist, kann der Anwender weder angreifen, zaubern, noch Gegenstände aus dem Schnellzugriff verwenden.
+
+– kann die Fähigkeit „Verkleiden“ einsetzen (1x täglich auf der 5. Stufe, +1x täglich für je weitere 5 Stufen)
+
+VERKLEIDEN: Wenn diese Fähigkeit aktiviert wird, dann zieht sich der Anwender eine Phase lang ein ausgewähltes Kostüm an, das verschiedene Boni und Malusse mit sich bringt. Die folgenden Kostüme sind verfügbar:
+Unterschicht:
+  Bettler (männlich): Gewährt einen Bonus von +2 auf Stärke und Geschicklichkeit, sowie einen Malus von -1 auf Intelligenz und Charisma.
+  Hure (weiblich): Gewährt einen Bonus von +1 auf Stärke, Geschicklichkeit, Konstitution und Charisma, sowie einen Malus von -1 auf Intelligenz und Weisheit.
+Mittelschicht: Gewährt einen Bonus von +2 auf Konstitution, einen Bonus von +1 auf Stärke und Intelligenz, sowie einen Malus von -1 auf Geschicklichkeit und Weisheit.
+Oberschicht: Gewährt einen Bonus von +2 auf Charisma, einen Bonus von +1 auf Intelligenz und Weisheit, sowie einen Malus von -1 auf Stärke und Konstitution.
+
+– kann die Fähigkeit „Hilferuf“ einsetzen (1x täglich ab der 7. Stufe)
+
+HILFERUF: Mit dieser Fähigkeit kann der Anwender ein bis drei Wachen oder andere Vertreter des Gesetzes für drei Phasen herbeirufen.
+
+NACHTEILE:
+
+– muss ein Mensch sein
+– keine Klassenkombinationen möglich
+– kann nur einen Fertigkeitspunkt auf Keulen, Streitkolben, Kampfstäbe und Schleudern anwenden
+– kann nur einen Fertigkeitspunkt auf den Einhänder-Kampfstil und Kampfstil mit Waffe und Schild anwenden
+– erhält 3 Trefferpunkte pro Stufe bis Stufe 9, danach jeweils 1 Trefferpunkt pro Stufe
+– kann nur eine Lederrüstung, ein beschlagenes Lederwams oder einen Lederharnisch tragen
+– erleidet einen Malus von -1 auf Weisheit und einen Malus von -3 auf alle anderen Hauptattribute~
+
+// commoner thief
+@2012 = ~BÜRGER: Hierbei handelt es sich um gewöhnliche Stadtbewohner, die meist als Alltagsfiguren auftreten – Gastwirte, Schmiede, Pilger, Stadtausrufer und viele andere – und im Kampf leicht zu besiegen sind. Manchmal hegen sie den Wunsch, Abenteurer zu werden. Da sie jedoch weder über nennenswerte Erfahrung noch über die Fähigkeiten verfügen, um außerhalb der Sicherheit der Stadtmauern zu überleben, haben sie gelernt, Hindernisse, die sich ihnen in den Weg stellen, zu umgehen oder sich mit Tricks an ihnen vorbeizuschleichen.
+
+VORTEILE:
+
+– kann die Fähigkeit „Tratschen“ einsetzen (1x täglich ab der 1. Stufe)
+
+TRATSCHEN: Der Anwender erhält für eine Phase einen Bonus von +5 pro Stufe auf Sagenkunde.
+
+– erhält einen Bonus von +1 auf Glück. Der Bonus erhöht sich alle sechs Stufen um 1, bis zu einem Maximum von +4 auf Stufe 20
+– kann die Fähigkeit „Fliehen“ einsetzen (1x täglich auf der 3. Stufe, +1x täglich für je weitere 6 Stufen)
+
+FLIEHEN: Wenn diese Fähigkeit aktiviert wird, dann verdoppelt sich die Bewegungsrate, und der Anwender erhält einen Bonus von -4 auf die Rüstungsklasse gegen Geschosse und einen Bonus von -2 auf alle Rettungswürfe. Solange die Fähigkeit aktiv ist, kann der Anwender weder angreifen, zaubern, noch Gegenstände aus dem Schnellzugriff verwenden.
+
+– kann die Fähigkeit „Verkleiden“ einsetzen (1x täglich auf der 5. Stufe, +1x täglich für je weitere 5 Stufen)
+
+VERKLEIDEN: Wenn diese Fähigkeit aktiviert wird, dann zieht sich der Anwender eine Phase lang ein ausgewähltes Kostüm an, das verschiedene Boni und Malusse mit sich bringt. Die folgenden Kostüme sind verfügbar:
+Unterschicht:
+  Bettler (männlich): Gewährt einen Bonus von +2 auf Stärke und Geschicklichkeit, sowie einen Malus von -1 auf Intelligenz und Charisma.
+  Hure (weiblich): Gewährt einen Bonus von +1 auf Stärke, Geschicklichkeit, Konstitution und Charisma, sowie einen Malus von -1 auf Intelligenz und Weisheit.
+Mittelschicht: Gewährt einen Bonus von +2 auf Konstitution, einen Bonus von +1 auf Stärke und Intelligenz, sowie einen Malus von -1 auf Geschicklichkeit und Weisheit.
+Oberschicht: Gewährt einen Bonus von +2 auf Charisma, einen Bonus von +1 auf Intelligenz und Weisheit, sowie einen Malus von -1 auf Stärke und Konstitution.
+
+– kann die Fähigkeit „Hilferuf“ einsetzen (1x täglich ab der 7. Stufe)
+
+HILFERUF: Mit dieser Fähigkeit kann der Anwender ein bis drei Wachen oder andere Vertreter des Gesetzes für drei Phasen herbeirufen.
+
+NACHTEILE:
+
+– muss ein Mensch sein
+– keine Klassenkombinationen möglich
+– kann bei der Charaktererstellung auf Stufe 1 keine Prozentpunkte auf Diebesfähigkeiten verteilen
+– kann nur einen Fertigkeitspunkt auf Keulen, Dolche, Kampfstäbe, Wurfpfeile und Schleudern anwenden
+– kann nur einen Fertigkeitspunkt auf den Einhänder-Kampfstil anwenden
+– erhält 2 Trefferpunkte pro Stufe bis Stufe 10, danach jeweils 1 Trefferpunkt alle zwei Stufen
+– kann keine schwerere Rüstung als ein beschlagenes Lederwams tragen
+– erleidet einen Malus von -1 auf Geschicklichkeit und einen Malus von -3 auf alle anderen Hauptattribute~
+
+// commoner mage
+@2013 = ~COMMONER: These are ordinary townspeople who usually serve as everyday characters—innkeepers, blacksmiths, pilgrims, town criers, any many more—and are easily frail in combat. Sometimes they set their mind on becoming an adventurer. However, having no substantial experience or skills to survive outside the safety of the city walls, they learned to avoid or cheat their way through any obstacles that are set before them.
+
+VORTEILE:
+
+– kann die Fähigkeit „Tratschen“ einsetzen (1x täglich ab der 1. Stufe)
+
+TRATSCHEN: Der Anwender erhält für eine Phase einen Bonus von +5 pro Stufe auf Sagenkunde.
+
+– erhält einen Bonus von +1 auf Glück. Der Bonus erhöht sich alle sechs Stufen um 1, bis zu einem Maximum von +4 auf Stufe 20
+– kann die Fähigkeit „Fliehen“ einsetzen (1x täglich auf der 3. Stufe, +1x täglich für je weitere 6 Stufen)
+
+FLIEHEN: Wenn diese Fähigkeit aktiviert wird, dann verdoppelt sich die Bewegungsrate, und der Anwender erhält einen Bonus von -4 auf die Rüstungsklasse gegen Geschosse und einen Bonus von -2 auf alle Rettungswürfe. Solange die Fähigkeit aktiv ist, kann der Anwender weder angreifen, zaubern, noch Gegenstände aus dem Schnellzugriff verwenden.
+
+– kann die Fähigkeit „Verkleiden“ einsetzen (1x täglich auf der 5. Stufe, +1x täglich für je weitere 5 Stufen)
+
+VERKLEIDEN: Wenn diese Fähigkeit aktiviert wird, dann zieht sich der Anwender eine Phase lang ein ausgewähltes Kostüm an, das verschiedene Boni und Malusse mit sich bringt. Die folgenden Kostüme sind verfügbar:
+Unterschicht:
+  Bettler (männlich): Gewährt einen Bonus von +2 auf Stärke und Geschicklichkeit, sowie einen Malus von -1 auf Intelligenz und Charisma.
+  Hure (weiblich): Gewährt einen Bonus von +1 auf Stärke, Geschicklichkeit, Konstitution und Charisma, sowie einen Malus von -1 auf Intelligenz und Weisheit.
+Mittelschicht: Gewährt einen Bonus von +2 auf Konstitution, einen Bonus von +1 auf Stärke und Intelligenz, sowie einen Malus von -1 auf Geschicklichkeit und Weisheit.
+Oberschicht: Gewährt einen Bonus von +2 auf Charisma, einen Bonus von +1 auf Intelligenz und Weisheit, sowie einen Malus von -1 auf Stärke und Konstitution.
+
+– kann die Fähigkeit „Hilferuf“ einsetzen (1x täglich ab der 7. Stufe)
+
+HILFERUF: Mit dieser Fähigkeit kann der Anwender ein bis drei Wachen oder andere Vertreter des Gesetzes für drei Phasen herbeirufen.
+
+NACHTEILE:
+
+– muss ein Mensch sein
+– keine Klassenkombinationen möglich
+– erhält 1 Trefferpunkt pro Stufe bis Stufe 10, danach jeweils 1 Trefferpunkt alle vier Stufen
+– erleidet einen Malus von -1 auf Intelligenz und einen Malus von -3 auf alle anderen Hauptattribute~
+
+// abilities
+@2020 = ~Tratschen~
+@2021 = ~Tratschen
+Der Anwender erhält für eine Phase einen Bonus von +5 pro Stufe auf Sagenkunde.~
+
+@2030 = ~Fliehen~
+@2031 = ~Fliehen
+Wenn diese Fähigkeit aktiviert wird, dann verdoppelt sich die Bewegungsrate, und der Anwender erhält einen Bonus von -4 auf die Rüstungsklasse gegen Geschosse und einen Bonus von -2 auf alle Rettungswürfe. Solange die Fähigkeit aktiv ist, kann der Anwender weder angreifen, zaubern, noch Gegenstände aus dem Schnellzugriff verwenden.~
+
+@2040 = ~Verkleiden~
+@2041 = ~Verkleiden
+Wenn diese Fähigkeit aktiviert wird, dann zieht sich der Anwender eine Phase lang ein ausgewähltes Kostüm an, das verschiedene Boni und Malusse mit sich bringt.
+
+Die folgenden Kostüme sind verfügbar:
+Unterschicht:
+  Bettler (männlich): Gewährt einen Bonus von +2 auf Stärke und Geschicklichkeit, sowie einen Malus von -1 auf Intelligenz und Charisma.
+  Hure (weiblich): Gewährt einen Bonus von +1 auf Stärke, Geschicklichkeit, Konstitution und Charisma, sowie einen Malus von -1 auf Intelligenz und Weisheit.
+Mittelschicht: Gewährt einen Bonus von +2 auf Konstitution, einen Bonus von +1 auf Stärke und Intelligenz, sowie einen Malus von -1 auf Geschicklichkeit und Weisheit.
+Oberschicht: Gewährt einen Bonus von +2 auf Charisma, einen Bonus von +1 auf Intelligenz und Weisheit, sowie einen Malus von -1 auf Stärke und Konstitution.~
+@2042 = ~Unterschicht~
+@2043 = ~Mittelschicht~
+@2044 = ~Oberschicht~
+@2045 = ~Verkleidet~
+
+@2050 = ~Hilferuf~
+@2051 = ~Hilferuf
+Mit dieser Fähigkeit kann der Anwender ein bis drei Wachen oder andere Vertreter des Gesetzes für drei Phasen herbeirufen. Sie bleiben unter der Kontrolle des Anwenders, bis sie getötet werden oder die Wirkungsdauer des Effekts endet.~
+
+@2060 = ~Tot stellen~
+@2061 = ~Tot stellen
+Diese Fähigkeit erlaubt es dem Anwender, seinen Tod vorzutäuschen. Dadurch verlieren Gegner möglicherweise das Interesse an ihm und suchen sich stattdessen andere Ziele. Der Effekt hält bis zu einer Phase an, solange sich der Anwender nicht bewegt. Andernfalls durschauen die Gegner die Täuschung bereits nach einer Runde.~
+
+// creature sound slots
+@2100 = ~Ich diene der Flammenden Faust!~ [flamn01]
+@2101 = ~Ich BIN das Gesetz!~ [flamn02]
+@2102 = ~Jedes Verbrechen muss bestraft werden!~ [flamn03]
+@2103 = ~Du da! Fünfzig Liegestützen, aber zackig!~ [flamn04]
+@2104 = ~[damage]~ [flamn05]
+@2105 = ~[dying]~ [flamn06]
+
+// misc strings
+@2200 = ~Söldnerhauptmann~
+@2201 = ~Söldner~
+@2202 = ~Amnischer Zenturion~
+@2203 = ~Amnischer Legionär~
+@2204 = ~Mietling der Flammenden Faust~
+@2205 = ~Söldner der Flammenden Faust~
+@2206 = ~Hauptmann der Miliz~
+@2207 = ~Miliz~
+@2208 = ~Söldnerkrieger~
+@2209 = ~Krieger vom Stamm des Elches~
