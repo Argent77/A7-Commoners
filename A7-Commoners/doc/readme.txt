@@ -65,7 +65,7 @@ Advantages:
 
 GOSSIP: Provides a Lore bonus of +5 per level for one turn.
 
-– Gains a +1 Luck bonus every six levels to a maximum of +4 at level 20, starting at level 2.
+– Gains a +1 Luck bonus at level 2, plus an additional +1 bonus every six levels, up to a maximum of +4 at level 20.
 – May use the Flee ability once per day. Gains one use at level 3 and additional uses every six levels thereafter.
 
 FLEE: When this ability is invoked it doubles movement speed, provides a +4 AC bonus vs. missiles, and a +2 bonus to

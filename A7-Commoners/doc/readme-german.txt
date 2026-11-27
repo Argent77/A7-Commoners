@@ -69,8 +69,8 @@ VORTEILE:
 
 TRATSCHEN: Der Anwender erhält für eine Phase einen Bonus von +5 pro Stufe auf Sagenkunde.
 
-– erhält einen Bonus von +1 auf Glück. Der Bonus erhöht sich alle sechs Stufen um 1, bis zu einem Maximum von +4 auf
-  Stufe 20
+– Stufe 2: erhält einen Bonus von +1 auf Glück. Der Bonus erhöht sich alle sechs Stufen um 1, bis zu einem Maximum
+  von +4 auf Stufe 20.
 – kann die Fähigkeit „Fliehen“ einsetzen (1x täglich auf der 3. Stufe, +1x täglich für je weitere 6 Stufen)
 
 FLIEHEN: Wenn diese Fähigkeit aktiviert wird, dann verdoppelt sich die Bewegungsrate, und der Anwender erhält einen
