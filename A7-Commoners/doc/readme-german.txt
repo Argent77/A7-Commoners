@@ -103,21 +103,21 @@ NACHTEILE:
 – Kämpfer: Kann nur zwei Fertigkeitspunkte auf Keulen, Dolche, Speere, Kampfstäbe, Wurfpfeile und Schleudern anwenden.
            Kann nur einen Fertigkeitspunkt auf alle anderen Waffentypen anwenden, die ein Kämpfer nutzen kann.
 – Kämpfer: kann nur einen Fertigkeitspunkt auf Kampfstile anwenden
-– Kämpfer: erhält 4 Trefferpunkte pro Stufe bis Stufe 9, danach jeweils 2 Trefferpunkte pro Stufe
+– Kämpfer: erhält 1W5 Trefferpunkte pro Stufe bis Stufe 9, danach jeweils 2 Trefferpunkte pro Stufe
 – Kämpfer: kann keine schwerere Rüstung als einen Schienenpanzer tragen
 – Kämpfer: erleidet einen Malus von -1 auf Stärke und einen Malus von -3 auf alle anderen Hauptattribute~
 – Kleriker: kann nur einen Fertigkeitspunkt auf Keulen, Streitkolben, Kampfstäbe und Schleudern anwenden
 – Kleriker: kann nur einen Fertigkeitspunkt auf den Einhänder-Kampfstil und Kampfstil mit Waffe und Schild anwenden
-– Kleriker: erhält 3 Trefferpunkte pro Stufe bis Stufe 9, danach jeweils 1 Trefferpunkt pro Stufe
+– Kleriker: erhält 1W4 Trefferpunkte pro Stufe bis Stufe 9, danach jeweils 1 Trefferpunkt pro Stufe
 – Kleriker: kann nur eine Lederrüstung, ein beschlagenes Lederwams oder einen Lederharnisch tragen
 – Kleriker: erleidet einen Malus von -1 auf Weisheit und einen Malus von -3 auf alle anderen Hauptattribute~
 – Dieb: kann bei der Charaktererstellung auf Stufe 1 keine Prozentpunkte auf Diebesfähigkeiten verteilen
 – Dieb: kann nur einen Fertigkeitspunkt auf Keulen, Dolche, Kampfstäbe, Wurfpfeile und Schleudern anwenden
 – Dieb: kann nur einen Fertigkeitspunkt auf den Einhänder-Kampfstil anwenden
-– Dieb: erhält 2 Trefferpunkte pro Stufe bis Stufe 10, danach jeweils 1 Trefferpunkt alle zwei Stufen
+– Dieb: erhält 1W3 Trefferpunkte pro Stufe bis Stufe 10, danach jeweils 1 Trefferpunkt alle zwei Stufen
 – Dieb: kann keine schwerere Rüstung als ein beschlagenes Lederwams tragen
 – Dieb: erleidet einen Malus von -1 auf Geschicklichkeit und einen Malus von -3 auf alle anderen Hauptattribute~
-– Magier: erhält 1 Trefferpunkt pro Stufe bis Stufe 10, danach jeweils 1 Trefferpunkt alle vier Stufen
+– Magier: erhält 1W2 Trefferpunkte pro Stufe bis Stufe 10, danach jeweils 1 Trefferpunkt alle vier Stufen
 – Magier: erleidet einen Malus von -1 auf Intelligenz und einen Malus von -3 auf alle anderen Hauptattribute~
 
 

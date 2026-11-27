@@ -36,7 +36,7 @@ NACHTEILE:
 – keine Klassenkombinationen möglich
 – kann nur zwei Fertigkeitspunkte auf Keulen, Dolche, Speere, Kampfstäbe, Wurfpfeile und Schleudern anwenden. Kann nur einen Fertigkeitspunkt auf alle anderen Waffentypen anwenden, die ein Kämpfer nutzen kann.
 – kann nur einen Fertigkeitspunkt auf Kampfstile anwenden
-– erhält 4 Trefferpunkte pro Stufe bis Stufe 9, danach jeweils 2 Trefferpunkte pro Stufe
+– erhält 1W5 Trefferpunkte pro Stufe bis Stufe 9, danach jeweils 2 Trefferpunkte pro Stufe
 – kann keine schwerere Rüstung als einen Schienenpanzer tragen
 – erleidet einen Malus von -1 auf Stärke und einen Malus von -3 auf alle anderen Hauptattribute~
 
@@ -73,7 +73,7 @@ NACHTEILE:
 – keine Klassenkombinationen möglich
 – kann nur einen Fertigkeitspunkt auf Keulen, Streitkolben, Kampfstäbe und Schleudern anwenden
 – kann nur einen Fertigkeitspunkt auf den Einhänder-Kampfstil und Kampfstil mit Waffe und Schild anwenden
-– erhält 3 Trefferpunkte pro Stufe bis Stufe 9, danach jeweils 1 Trefferpunkt pro Stufe
+– erhält 1W4 Trefferpunkte pro Stufe bis Stufe 9, danach jeweils 1 Trefferpunkt pro Stufe
 – kann nur eine Lederrüstung, ein beschlagenes Lederwams oder einen Lederharnisch tragen
 – erleidet einen Malus von -1 auf Weisheit und einen Malus von -3 auf alle anderen Hauptattribute~
 
@@ -111,7 +111,7 @@ NACHTEILE:
 – kann bei der Charaktererstellung auf Stufe 1 keine Prozentpunkte auf Diebesfähigkeiten verteilen
 – kann nur einen Fertigkeitspunkt auf Keulen, Dolche, Kampfstäbe, Wurfpfeile und Schleudern anwenden
 – kann nur einen Fertigkeitspunkt auf den Einhänder-Kampfstil anwenden
-– erhält 2 Trefferpunkte pro Stufe bis Stufe 10, danach jeweils 1 Trefferpunkt alle zwei Stufen
+– erhält 1W3 Trefferpunkte pro Stufe bis Stufe 10, danach jeweils 1 Trefferpunkt alle zwei Stufen
 – kann keine schwerere Rüstung als ein beschlagenes Lederwams tragen
 – erleidet einen Malus von -1 auf Geschicklichkeit und einen Malus von -3 auf alle anderen Hauptattribute~
 
@@ -146,7 +146,7 @@ NACHTEILE:
 
 – muss ein Mensch sein
 – keine Klassenkombinationen möglich
-– erhält 1 Trefferpunkt pro Stufe bis Stufe 10, danach jeweils 1 Trefferpunkt alle vier Stufen
+– erhält 1W2 Trefferpunkte pro Stufe bis Stufe 10, danach jeweils 1 Trefferpunkt alle vier Stufen
 – erleidet einen Malus von -1 auf Intelligenz und einen Malus von -3 auf alle anderen Hauptattribute~
 
 // abilities

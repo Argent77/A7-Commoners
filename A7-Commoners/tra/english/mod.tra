@@ -34,7 +34,7 @@ Disadvantages:
 – Not eligible for dualclassing.
 – May only become specialized (two slots) with clubs, daggers, spears, quarterstaves, darts, and slings. May only become proficient (one slot) with all other weapon types usable by fighters.
 – May only put one point into any weapon style.
-– Gains +4 HP per level up to level 9, and +2 HP per level thereafter.
+– Gains 1d5 HP per level up to level 9, and +2 HP per level thereafter.
 – May not wear armor heavier than splint mail.
 – Incurs a -1 penalty to strength, and a -3 penalty to all other attributes.~
 
@@ -69,7 +69,7 @@ Disadvantages:
 – Not eligible for dualclassing.
 – May only become proficient (one slot) with clubs, maces, quarterstaves, and slings.
 – May only put one point into the Single-Weapon and Sword-and-Shield styles.
-– Gains +3 HP per level up to level 9, and +1 HP per level thereafter.
+– Gains 1d4 HP per level up to level 9, and +1 HP per level thereafter.
 – May not wear armor heavier than studded leather.
 – Incurs a -1 penalty to wisdom, and a -3 penalty to all other attributes.~
 
@@ -105,7 +105,7 @@ Disadvantages:
 – May not distribute any skill points for level 1 at character creation.
 – May only become proficient (one slot) with clubs, daggers, quarterstaves, darts, and slings.
 – May only put one point into the Single-Weapon style.
-– Gains +2 HP per level up to level 10, and +1 HP every other level thereafter.
+– Gains 1d3 HP per level up to level 10, and +1 HP every other level thereafter.
 – May not wear armor heavier than studded leather.
 – Incurs a -1 penalty to dexterity, and a -3 penalty to all other attributes.~
 
@@ -139,7 +139,7 @@ Disadvantages:
 – Race restricted to human.
 – Not eligible for dualclassing.
 – May only become proficient (one slot) with daggers, quarterstaves, darts, and slings.
-– Gains +1 HP per level up to level 10, and +1 HP every four levels thereafter.
+– Gains 1d2 HP per level up to level 10, and +1 HP every four levels thereafter.
 – Incurs a -1 penalty to intelligence, and a -3 penalty to all other attributes.~
 
 // abilities

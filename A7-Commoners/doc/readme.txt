@@ -96,21 +96,21 @@ Disadvantages:
 – Fighter: May only become specialized (two slots) with clubs, daggers, spears, quarterstaves, darts, and slings.
            May only become proficient (one slot) with all other weapon types usable by fighters.
 – Fighter: May only put one point into any weapon style.
-– Fighter: Gains +4 HP per level up to level 9, and +2 HP per level thereafter.
+– Fighter: Gains 1d5 HP per level up to level 9, and +2 HP per level thereafter.
 – Fighter: May not wear armor heavier than splint mail.
 – Fighter: Incurs a -1 penalty to strength, and a -3 penalty to all other attributes.
 – Cleric: May only become proficient (one slot) with clubs, maces, quarterstaves, and slings.
 – Cleric: May only put one point into the Single-Weapon and Sword-and-Shield weapon styles.
-– Cleric: Gains +3 HP per level up to level 9, and +1 HP per level thereafter.
+– Cleric: Gains 1d4 HP per level up to level 9, and +1 HP per level thereafter.
 – Cleric: May not wear armor heavier than studded leather.
 – Cleric: Incurs a -1 penalty to wisdom, and a -3 penalty to all other attributes.
 – Thief: May not distribute any skill points for level 1 at character creation.
 – Thief: May only put one point into the Single-Weapon weapon style.
 – Thief: May only become proficient (one slot) with clubs, daggers, quarterstaves, darts, and slings.
-– Thief: Gains +2 HP per level up to level 10, and +1 HP every other level thereafter.
+– Thief: Gains 1d3 HP per level up to level 10, and +1 HP every other level thereafter.
 – Thief: May not wear armor heavier than studded leather.
 – Thief: Incurs a -1 penalty to dexterity, and a -3 penalty to all other attributes.
-– Mage: Gains +1 HP per level up to level 10, and +1 HP every four levels thereafter.
+– Mage: Gains 1d2 HP per level up to level 10, and +1 HP every four levels thereafter.
 – Mage: Incurs a -1 penalty to intelligence, and a -3 penalty to all other attributes.
 
 High Level Ability: Feign Death
