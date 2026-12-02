@@ -1,11 +1,12 @@
 Ungewöhnliche Bürger: Ein mittelmäßiges Kit für den mittelmäßigen Abenteurer
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Version:    0.9-wip
+Version:    1.0
 Author:     Argent77
 
 Download:   https://github.com/Argent77/A7-Commoners/releases
-Discussion: https://
+Discussion: https://www.gibberlings3.net/forums/topic/41749-mod-uncommon-commoners-an-average-kit-for-the-average-adventurer
+            https://forums.beamdog.com/discussion/90912/mod-uncommon-commoners-an-average-kit-for-the-average-adventurer
 
 
 Übersicht

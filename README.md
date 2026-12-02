@@ -7,15 +7,13 @@
 # Uncommon Commoners: An average kit for the average adventurer
 *A kit mod for BG:EE, BG2:EE, EET, and IWD:EE.*
 
-<!--
-[![Beamdog Forums](https://img.shields.io/static/v1?label=Discussion&message=Beamdog%20Forums&color=444&labelColor=eee&style=for-the-badge)](https://forums.beamdog.com/ "Beamdog Forums")
+[![Beamdog Forums](https://img.shields.io/static/v1?label=Discussion&message=Beamdog%20Forums&color=444&labelColor=eee&style=for-the-badge)](https://forums.beamdog.com/discussion/90912/mod-uncommon-commoners-an-average-kit-for-the-average-adventurer "Beamdog Forums")
 &nbsp;&nbsp;
-[![G3 Forums](https://img.shields.io/static/v1?label=Discussion&message=G3%20Forums&color=3b45a3&labelColor=eee&style=for-the-badge)](https://www.gibberlings3.net/forums/ "The Gibberlings Three Forums")
--->
+[![G3 Forums](https://img.shields.io/static/v1?label=Discussion&message=G3%20Forums&color=3b45a3&labelColor=eee&style=for-the-badge)](https://www.gibberlings3.net/forums/topic/41749-mod-uncommon-commoners-an-average-kit-for-the-average-adventurer "The Gibberlings Three Forums")
 
 ## Overview
 
-This mod introduces the new "Commoner" kit which is average in almost all aspects, except when it is not. The kit is available for the fighter, cleric, thief, and mage class.
+This mod introduces the "Commoner" kit which is average in almost all aspects, except when it is not. The kit is available for the fighter, cleric, thief, and mage class.
 
 ## Components 
 
