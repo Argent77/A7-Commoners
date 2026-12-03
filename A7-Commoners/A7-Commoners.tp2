@@ -25,6 +25,12 @@ LANGUAGE ~Deutsch~
          ~A7-Commoners/tra/english/mod.tra~
          ~A7-Commoners/tra/german/setup.tra~
          ~A7-Commoners/tra/german/mod.tra~
+LANGUAGE ~Simplified Chinese~
+         ~schinese~
+         ~A7-Commoners/tra/english/setup.tra~
+         ~A7-Commoners/tra/english/mod.tra~
+         ~A7-Commoners/tra/schinese/setup.tra~
+         ~A7-Commoners/tra/schinese/mod.tra~
 
 BEGIN @1  // "Commoner" Kit
 REQUIRE_PREDICATE (GAME_IS ~bgee bg2ee eet iwdee~ && FILE_EXISTS_IN_GAME ~ui.menu~) @1001 // This component is not available for your game.
